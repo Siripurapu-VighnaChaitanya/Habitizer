@@ -1,0 +1,221 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(10px);
+  animation: htFadeIn 0.2s var(--ease-spring) forwards;
+}
+
+.modal-backdrop.is-closing {
+  animation: modalFadeOut 0.18s ease-out forwards;
+}
+
+@keyframes modalFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 22px;
+  background: rgba(8, 15, 38, 0.96);
+  border: 1px solid rgba(0, 240, 255, 0.24);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7), 0 0 42px rgba(0, 240, 255, 0.14);
+  overflow: hidden;
+  animation: htFadeSlideUp 0.26s var(--ease-overshoot) forwards;
+}
+
+.modal-backdrop.is-closing .modal-card {
+  animation: modalCardOut 0.18s ease-in forwards;
+}
+
+@keyframes modalCardOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+}
+
+.modal-shimmer-top {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, #00f0ff, #b026ff, transparent);
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.modal-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: -0.015em;
+}
+
+.modal-close-btn {
+  padding: 6px;
+  border-radius: 9px;
+  color: #64748b;
+  transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.modal-close-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  transform: rotate(90deg);
+}
+
+.modal-field-group {
+  margin-bottom: 16px;
+}
+
+.modal-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.modal-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s, background-color 0.25s;
+}
+
+.modal-input::placeholder {
+  color: #475569;
+}
+
+.modal-input:focus {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(0, 240, 255, 0.6);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.16);
+}
+
+.modal-swatches {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  border: 2px solid transparent;
+  transition: transform 0.2s var(--ease-overshoot), box-shadow 0.2s, border-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-swatch:hover {
+  transform: scale(1.12);
+}
+
+.modal-swatch.selected {
+  transform: scale(1.14);
+  border-color: #ffffff;
+}
+
+.modal-confirm-text {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #94a3b8;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.modal-btn-cancel {
+  padding: 10px 16px;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.modal-btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+
+.modal-btn-primary {
+  padding: 10px 20px;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #020617;
+  background: linear-gradient(135deg, #00f0ff, #0ea5e9);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+  transition: transform 0.2s var(--ease-spring), box-shadow 0.2s, opacity 0.2s;
+}
+
+.modal-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 0 28px rgba(0, 240, 255, 0.45);
+}
+
+.modal-btn-primary:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.modal-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.modal-btn-danger {
+  padding: 10px 20px;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+  transition: transform 0.2s var(--ease-spring), box-shadow 0.2s;
+}
+
+.modal-btn-danger:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 28px rgba(239, 68, 68, 0.45);
+}
